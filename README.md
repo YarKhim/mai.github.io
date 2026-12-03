@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Конспект: Расстояние от точки до прямой</title>
+    <!-- Подключение MathJax для отображения формул -->
     <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     
@@ -20,6 +21,11 @@
             padding: 20px;
         }
 
+        /* Скрываем радиокнопки, которые управляют вкладками */
+        .tab-input {
+            display: none;
+        }
+
         /* Контейнер для разделения на контент и меню */
         .app-container {
             display: flex;
@@ -32,7 +38,7 @@
         /* Основная область с текстом */
         .content-area {
             flex: 1;
-            min-width: 0; /* Защита от переполнения */
+            min-width: 0;
         }
 
         /* Боковое меню справа */
@@ -55,6 +61,7 @@
             padding-bottom: 10px;
         }
 
+        /* Стили для кнопок меню (теперь это label) */
         .tab-btn {
             display: block;
             width: 100%;
@@ -68,43 +75,38 @@
             font-size: 14px;
             text-align: left;
             transition: 0.2s;
+            box-sizing: border-box;
+            user-select: none; /* Чтобы текст не выделялся при клике */
         }
 
         .tab-btn:hover {
             background-color: #e9e9e9;
         }
 
-        .tab-btn.active {
+        /* По умолчанию все вкладки скрыты */
+        .tab-content {
+            display: none;
+        }
+
+        /* МАГИЯ CSS: Показываем нужный контент и красим кнопку в зависимости от выбранной радиокнопки */
+        #tab1:checked ~ .app-container #content1,
+        #tab2:checked ~ .app-container #content2,
+        #tab3:checked ~ .app-container #content3 {
+            display: block;
+        }
+
+        #tab1:checked ~ .app-container label[for="tab1"],
+        #tab2:checked ~ .app-container label[for="tab2"],
+        #tab3:checked ~ .app-container label[for="tab3"] {
             background-color: #d0e4f5;
             border-color: #a0c4e4;
             font-weight: bold;
         }
 
-        /* Скрытие неактивных вкладок */
-        .tab-content {
-            display: none;
-        }
-        .tab-content.active {
-            display: block;
-        }
-
-        /* Стили для заголовков и формул (из вашего кода) */
-        h1 {
-            font-size: 20px;
-            margin-top: 0;
-        }
-        
-        h2 {
-            font-size: 18px;
-            border-bottom: 1px solid #000;
-            padding-bottom: 5px;
-            margin-top: 30px;
-        }
-        
-        h3 {
-            font-size: 16px;
-            margin-top: 20px;
-        }
+        /* Стили для заголовков и формул */
+        h1 { font-size: 20px; margin-top: 0; }
+        h2 { font-size: 18px; border-bottom: 1px solid #000; padding-bottom: 5px; margin-top: 30px; }
+        h3 { font-size: 16px; margin-top: 20px; }
         
         .proof {
             border: 1px solid #ccc;
@@ -124,7 +126,7 @@
         /* Мобильная адаптация */
         @media (max-width: 768px) {
             .app-container {
-                flex-direction: column-reverse; /* Меню уходит наверх, контент вниз */
+                flex-direction: column-reverse; /* Меню уходит наверх */
                 gap: 15px;
             }
 
@@ -135,7 +137,7 @@
             }
 
             .sidebar h3 {
-                display: none; /* Скрываем заголовок меню на телефоне */
+                display: none; 
             }
 
             /* Делаем меню горизонтальным */
@@ -158,13 +160,18 @@
 </head>
 <body>
 
+    <!-- Скрытые радиокнопки для управления вкладками -->
+    <input type="radio" name="tabs" id="tab1" class="tab-input" checked>
+    <input type="radio" name="tabs" id="tab2" class="tab-input">
+    <input type="radio" name="tabs" id="tab3" class="tab-input">
+
     <div class="app-container">
         
         <!-- ОСНОВНОЙ КОНТЕНТ -->
         <main class="content-area">
             
             <!-- Вкладка 1 -->
-            <div id="tab1" class="tab-content active">
+            <div id="content1" class="tab-content">
                 <h1>Тема 1: Расстояние от точки до прямой. Нормальное уравнение прямой</h1>
                 
                 <h2>1. Нормальное уравнение прямой</h2>
@@ -266,18 +273,18 @@
                 </div>
             </div>
 
-            <!-- Вкладка 2 (Дубликат) -->
-            <div id="tab2" class="tab-content">
+            <!-- Вкладка 2 (Дубликат для теста) -->
+            <div id="content2" class="tab-content">
                 <h1>Тема 2: Расстояние от точки до прямой. Нормальное уравнение прямой</h1>
                 <p><i>(Текст темы дублируется для примера работы меню)</i></p>
-                <!-- Сюда можно вставить тот же самый текст, он скрыт по умолчанию -->
+                <!-- Сюда вы можете вставить другой текст конспекта -->
             </div>
 
-            <!-- Вкладка 3 (Дубликат) -->
-            <div id="tab3" class="tab-content">
+            <!-- Вкладка 3 (Дубликат для теста) -->
+            <div id="content3" class="tab-content">
                 <h1>Тема 3: Расстояние от точки до прямой. Нормальное уравнение прямой</h1>
                 <p><i>(Текст темы дублируется для примера работы меню)</i></p>
-                <!-- Сюда можно вставить тот же самый текст, он скрыт по умолчанию -->
+                <!-- Сюда вы можете вставить другой текст конспекта -->
             </div>
 
         </main>
@@ -286,35 +293,14 @@
         <aside class="sidebar">
             <h3>Навигация</h3>
             <div class="sidebar-tabs">
-                <!-- Кнопки переключения вкладок (onclick вызывает JS) -->
-                <button class="tab-btn active" onclick="openTab(event, 'tab1')">Тема 1</button>
-                <button class="tab-btn" onclick="openTab(event, 'tab2')">Тема 2</button>
-                <button class="tab-btn" onclick="openTab(event, 'tab3')">Тема 3</button>
+                <!-- Обратите внимание: вместо button теперь используется label с атрибутом for -->
+                <label for="tab1" class="tab-btn">Тема 1</label>
+                <label for="tab2" class="tab-btn">Тема 2</label>
+                <label for="tab3" class="tab-btn">Тема 3</label>
             </div>
         </aside>
 
     </div>
 
-    <!-- СКРИПТ ДЛЯ ПЕРЕКЛЮЧЕНИЯ ВКЛАДОК -->
-    <script>
-        function openTab(evt, tabName) {
-            // Получаем все элементы с классом tab-content и скрываем их
-            var i, tabcontent, tablinks;
-            tabcontent = document.getElementsByClassName("tab-content");
-            for (i = 0; i < tabcontent.length; i++) {
-                tabcontent[i].classList.remove("active");
-            }
-
-            // Убираем класс active у всех кнопок меню
-            tablinks = document.getElementsByClassName("tab-btn");
-            for (i = 0; i < tablinks.length; i++) {
-                tablinks[i].classList.remove("active");
-            }
-
-            // Показываем нужную вкладку и делаем кнопку активной
-            document.getElementById(tabName).classList.add("active");
-            evt.currentTarget.classList.add("active");
-        }
-    </script>
 </body>
 </html>
