@@ -26,22 +26,17 @@
             display: none;
         }
 
-        /* Контейнер для разделения на контент и меню */
+        /* Контейнер: меню слева, контент справа */
         .app-container {
             display: flex;
+            flex-direction: row; /* Меню слева */
             max-width: 1100px;
             margin: 0 auto;
             gap: 30px;
             align-items: flex-start;
         }
 
-        /* Основная область с текстом */
-        .content-area {
-            flex: 1;
-            min-width: 0;
-        }
-
-        /* Боковое меню справа */
+        /* Боковое меню (теперь слева) */
         .sidebar {
             width: 250px;
             position: sticky;
@@ -51,6 +46,7 @@
             border-radius: 8px;
             padding: 15px;
             box-sizing: border-box;
+            flex-shrink: 0; /* Запрещаем меню сжиматься */
         }
 
         .sidebar h3 {
@@ -61,7 +57,7 @@
             padding-bottom: 10px;
         }
 
-        /* Стили для кнопок меню (теперь это label) */
+        /* Стили для кнопок меню (label) */
         .tab-btn {
             display: block;
             width: 100%;
@@ -76,11 +72,17 @@
             text-align: left;
             transition: 0.2s;
             box-sizing: border-box;
-            user-select: none; /* Чтобы текст не выделялся при клике */
+            user-select: none;
         }
 
         .tab-btn:hover {
             background-color: #e9e9e9;
+        }
+
+        /* Основная область с текстом */
+        .content-area {
+            flex: 1;
+            min-width: 0; /* Защита от переполнения длинными формулами */
         }
 
         /* По умолчанию все вкладки скрыты */
@@ -88,7 +90,7 @@
             display: none;
         }
 
-        /* МАГИЯ CSS: Показываем нужный контент и красим кнопку в зависимости от выбранной радиокнопки */
+        /* CSS МАГИЯ: Показываем контент и подсвечиваем кнопку */
         #tab1:checked ~ .app-container #content1,
         #tab2:checked ~ .app-container #content2,
         #tab3:checked ~ .app-container #content3 {
@@ -120,13 +122,13 @@
             text-align: center;
             margin: 15px 0;
             font-size: 15px;
-            overflow-x: auto; /* Для длинных формул на телефонах */
+            overflow-x: auto;
         }
         
         /* Мобильная адаптация */
         @media (max-width: 768px) {
             .app-container {
-                flex-direction: column-reverse; /* Меню уходит наверх */
+                flex-direction: column; /* Меню уходит наверх */
                 gap: 15px;
             }
 
@@ -140,7 +142,7 @@
                 display: none; 
             }
 
-            /* Делаем меню горизонтальным */
+            /* Горизонтальная прокрутка для кнопок на телефоне */
             .sidebar-tabs {
                 display: flex;
                 overflow-x: auto;
@@ -167,7 +169,17 @@
 
     <div class="app-container">
         
-        <!-- ОСНОВНОЙ КОНТЕНТ -->
+        <!-- БОКОВОЕ МЕНЮ (СЛЕВА) -->
+        <aside class="sidebar">
+            <h3>Навигация</h3>
+            <div class="sidebar-tabs">
+                <label for="tab1" class="tab-btn">Тема 1</label>
+                <label for="tab2" class="tab-btn">Тема 2</label>
+                <label for="tab3" class="tab-btn">Тема 3</label>
+            </div>
+        </aside>
+
+        <!-- ОСНОВНОЙ КОНТЕНТ (СПРАВА) -->
         <main class="content-area">
             
             <!-- Вкладка 1 -->
@@ -277,28 +289,15 @@
             <div id="content2" class="tab-content">
                 <h1>Тема 2: Расстояние от точки до прямой. Нормальное уравнение прямой</h1>
                 <p><i>(Текст темы дублируется для примера работы меню)</i></p>
-                <!-- Сюда вы можете вставить другой текст конспекта -->
             </div>
 
             <!-- Вкладка 3 (Дубликат для теста) -->
             <div id="content3" class="tab-content">
                 <h1>Тема 3: Расстояние от точки до прямой. Нормальное уравнение прямой</h1>
                 <p><i>(Текст темы дублируется для примера работы меню)</i></p>
-                <!-- Сюда вы можете вставить другой текст конспекта -->
             </div>
 
         </main>
-
-        <!-- БОКОВОЕ МЕНЮ СПРАВА -->
-        <aside class="sidebar">
-            <h3>Навигация</h3>
-            <div class="sidebar-tabs">
-                <!-- Обратите внимание: вместо button теперь используется label с атрибутом for -->
-                <label for="tab1" class="tab-btn">Тема 1</label>
-                <label for="tab2" class="tab-btn">Тема 2</label>
-                <label for="tab3" class="tab-btn">Тема 3</label>
-            </div>
-        </aside>
 
     </div>
 
